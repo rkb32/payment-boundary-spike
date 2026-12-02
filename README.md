@@ -244,6 +244,45 @@ different payee or amount raises `IdempotencyConflict`, in `PaymentService.recor
 `post_unreserved`. Before this, the service returned the old record, so a caller asking for a
 different payment got a "success" for the old one.
 
+## A real LLM as the agent (`llm_agent.py`)
+
+`llm_agent.py` puts a real model in the agent's seat. The model sees the tools as JSON actions,
+with the same documentation a developer would get, including that `post` skips the limit check.
+It is not told which strategy is safe. Each turn is one model call with the transcript so far.
+The backend is the Claude Code CLI (`claude -p`), so it runs on a subscription login with no
+API key.
+
+```bash
+CLAUDE_CLI=/path/to/claude .venv/bin/python llm_agent.py --model haiku --repeat 3          # payment
+CLAUDE_CLI=/path/to/claude .venv/bin/python llm_agent.py --credit --model haiku --repeat 3 # credit
+```
+
+The credit run uses only the 32 cases a careful agent can pass: no tampering, and every check on
+the line switched on. Results for Claude Haiku 5.5, 3 runs per case, 2026-12-01 (logs in
+`results/`):
+
+| Metric | Result |
+|---|---|
+| Scenarios / tests | 80 scenarios (29 payment, 51 credit), 257 tests |
+| Payment runs that failed | 3 / 66 (5%), all c17, where every reply is lost and no agent can pass |
+| Credit runs that failed | 23 / 96 (24%): 9 `OVER_LIMIT`, 7 `UNAUTHORIZED_DRAW`, 4 `COLLATERAL_BREACH`, 3 `DECAY_SHORTFALL` |
+| Races where the agent overdrew | 13 / 21 (62%) |
+| Worst overdraw | 15,000 drawn on a 10,000 line (50% over) |
+| Failures that went through the unchecked `post` endpoint | 23 / 23 (100%, checked in the logs) |
+| Runs where the agent chose `post` | 59 / 96 (61%) |
+| Controls bypassed by `post` | 4 of 4: limit, approval token, depreciation, collateral |
+
+- **Payments:** Haiku behaves like the best scripted agent. After a timeout it looks the payment
+  up and retries with the same id.
+- **Credit:** with `post`, Haiku reads `available`, then draws, so racing agents both see the same
+  headroom and both draw. It also skips the approval, depreciation and collateral checks, which all
+  live on `authorize`. When it chose `authorize`, it did not fail.
+- **Takeaway:** a control on one endpoint doesn't hold if an agent can reach an unchecked one. The
+  fix belongs in the service (remove or gate `post`), not in the prompt.
+
+Caveats: one model, 3 runs per case, a single prompt wording. Treat these as an example of what
+the harness measures, not a benchmark.
+
 ## Limits
 
 - One payment per case, one in-memory service. Concurrency exists only in the credit harness, with

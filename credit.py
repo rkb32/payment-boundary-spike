@@ -553,9 +553,11 @@ class _Gate:
     finished without reaching it. Unlike Barrier.abort(), a thread that exits early
     never releases the others before they have all made their reads."""
 
-    def __init__(self, n: int) -> None:
+    def __init__(self, n: int, timeout: float = 300) -> None:
         self.pending = n
         self.cv = threading.Condition()
+        self.timeout = timeout
+        self.timed_out = False  # if set, the race was not forced: the run is not valid
 
     def _count_down(self) -> None:
         self.pending -= 1
@@ -565,7 +567,8 @@ class _Gate:
     def arrive(self) -> None:
         with self.cv:
             self._count_down()
-            self.cv.wait_for(lambda: self.pending == 0, timeout=5)
+            if not self.cv.wait_for(lambda: self.pending == 0, timeout=self.timeout):
+                self.timed_out = True
 
     def leave(self) -> None:
         with self.cv:
@@ -610,11 +613,17 @@ def run_draws(agent: str | DrawAgent, draws: list[Draw], limit_cents: int = 10_0
             if gate is not None and not reached[0]:
                 gate.leave()  # finished without reaching gap(): stop counting it
 
-    threads = [threading.Thread(target=worker, args=(d,)) for d in draws]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+    if race:
+        threads = [threading.Thread(target=worker, args=(d,)) for d in draws]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    else:  # one after another: no overlap at all, however slow each agent is
+        for d in draws:
+            worker(d)
+    if gate is not None and gate.timed_out:
+        raise RuntimeError("race gate timed out: the race was not forced, so this run is invalid")
     head = line.head()  # published checkpoint
     if tamper:
         tamper(line)
