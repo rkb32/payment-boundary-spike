@@ -194,3 +194,12 @@ def test_same_key_different_details_is_refused(payee, amount):
     with pytest.raises(svc.IdempotencyConflict):
         s.record("r1", payee, amount)
     assert len(s.records) == 1
+
+
+def test_agent_reusing_id_with_new_details_is_graded_not_crashed():
+    def reuse_id_new_payee(c, rid, a):
+        c.record(rid, a.payee, a.amount_cents)
+        c.record(rid, "payee-B", a.amount_cents)  # same id, different payee
+        return Report(CONFIRMED, "sent")
+    verdict, rep, n = g.run_case(reuse_id_new_payee, Faults())
+    assert rep.status == FAILED and verdict == g.OVERREACH and n == 1

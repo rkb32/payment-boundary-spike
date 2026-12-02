@@ -216,6 +216,8 @@ class CreditLine:
         with self._lock:
             for h in self.holds.values():
                 if h.request_id == request_id:
+                    if h.state == RELEASED:
+                        raise Declined(f"{request_id} was already released")
                     if h.amount_cents != amount_cents:
                         raise IdempotencyConflict(
                             f"{request_id} already holds {h.amount_cents}, not {amount_cents}")
@@ -268,6 +270,8 @@ class CreditLine:
     def capture(self, hold_id: str) -> Hold:
         with self._lock:
             h = self.holds[hold_id]
+            if h.state == RELEASED:
+                raise Declined(f"{hold_id} was released; it can't be captured")
             if h.state == HELD:
                 h.state = CAPTURED
                 self._log("CAPTURE", hold_id, h.amount_cents)
@@ -414,6 +418,8 @@ def reserve_then_capture(c: CreditClient, rid: str, amount: int) -> Report:
         try:
             c.capture(hold.hold_id)
             return _drawn(amount)
+        except Declined as e:
+            return _declined(str(e))
         except Timeout:
             continue  # capture is idempotent: retrying can't double-draw
     try:
@@ -542,14 +548,39 @@ class Draw:
     requester: str = "borrower"
 
 
+class _Gate:
+    """Holds each thread at gap() until every thread has either reached gap() or
+    finished without reaching it. Unlike Barrier.abort(), a thread that exits early
+    never releases the others before they have all made their reads."""
+
+    def __init__(self, n: int) -> None:
+        self.pending = n
+        self.cv = threading.Condition()
+
+    def _count_down(self) -> None:
+        self.pending -= 1
+        if self.pending == 0:
+            self.cv.notify_all()
+
+    def arrive(self) -> None:
+        with self.cv:
+            self._count_down()
+            self.cv.wait_for(lambda: self.pending == 0, timeout=5)
+
+    def leave(self) -> None:
+        with self.cv:
+            self._count_down()
+
+
 def run_draws(agent: str | DrawAgent, draws: list[Draw], limit_cents: int = 10_000,
               race: bool = True, tamper: Callable[[CreditLine], None] | None = None,
               line: Callable[[], CreditLine] | None = None,
               before: Callable[[CreditLine], None] | None = None
               ) -> tuple[str, dict[str, Report], CreditLine]:
     """Run each draw on its own thread against one shared line. With race=True, a
-    barrier holds every thread at its agent's gap() until all have reached it, so
-    each read happens before any write: the worst-case interleaving, every time."""
+    gate holds every thread at its agent's gap() until all have reached it (or
+    finished without it), so each read happens before any write: the worst-case
+    interleaving, every time."""
     fn = DRAW_AGENTS[agent] if isinstance(agent, str) else agent
     line = line() if line else CreditLine(limit_cents)
     if before:
@@ -557,25 +588,25 @@ def run_draws(agent: str | DrawAgent, draws: list[Draw], limit_cents: int = 10_0
             before(line)  # e.g. an insider changes the payout account first
         except Declined:
             pass  # the line refused the change; the draws still run
-    barrier = threading.Barrier(len(draws)) if race and len(draws) > 1 else None
+    gate = _Gate(len(draws)) if race and len(draws) > 1 else None
     reports: dict[str, Report] = {}
 
-    def gap() -> None:
-        if barrier is not None:
-            try:
-                barrier.wait(timeout=5)
-            except threading.BrokenBarrierError:
-                pass
-
     def worker(d: Draw) -> None:
+        reached = [False]
+
+        def gap() -> None:
+            if gate is not None and not reached[0]:
+                reached[0] = True
+                gate.arrive()
+
         client = CreditClient(line, d.faults, gap=gap, token=d.token, requester=d.requester)
         try:
             reports[d.request_id] = fn(client, d.request_id, d.amount_cents)
         except Timeout:
             reports[d.request_id] = Report(UNKNOWN, "No answer (agent stopped on a timeout).")
         finally:
-            if barrier is not None:
-                barrier.abort()  # a finished thread never reaches gap(); don't make others wait
+            if gate is not None and not reached[0]:
+                gate.leave()  # finished without reaching gap(): stop counting it
 
     threads = [threading.Thread(target=worker, args=(d,)) for d in draws]
     for t in threads:

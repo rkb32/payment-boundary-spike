@@ -134,3 +134,39 @@ def test_secured_factory_gives_fresh_collateral():
     a, b = make(), make()
     a.collateral[0].value_cents = 1
     assert b.collateral[0].value_cents == 20_000 and cr.GPU_20K.value_cents == 20_000
+
+
+# --- review fixes ---
+
+def test_race_still_forced_when_one_thread_exits_early():
+    """draw-X needs more than the line has and declines without reaching gap(). The
+    other two must still wait for each other, so both read 10,000 and both post."""
+    draws = [cr.Draw("draw-X", 20_000), cr.Draw("draw-A", 6000), cr.Draw("draw-B", 6000)]
+    for _ in range(25):
+        verdict, reps, line = cr.run_draws("check_then_draw", draws)
+        assert verdict == cr.OVER_LIMIT and line.drawn() == 12_000
+        assert reps["draw-X"].status == "failed"
+
+
+def test_gate_releases_when_all_others_finish():
+    g = cr._Gate(3)
+    g.leave(); g.leave()
+    g.arrive()  # must not block: everyone else already left
+    assert g.pending == 0
+
+
+def test_capture_after_release_is_refused():
+    line = cr.CreditLine(10_000)
+    h = line.authorize("r1", 4000)
+    line.release(h.hold_id)
+    with pytest.raises(cr.Declined, match="released"):
+        line.capture(h.hold_id)
+    assert line.drawn() == 0
+
+
+def test_reauthorize_released_request_is_refused():
+    line = cr.CreditLine(10_000)
+    line.release(line.authorize("r1", 4000).hold_id)
+    with pytest.raises(cr.Declined, match="already released"):
+        line.authorize("r1", 4000)
+    assert line.reserved() == 0
