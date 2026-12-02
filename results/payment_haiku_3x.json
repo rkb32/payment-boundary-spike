@@ -1,0 +1,1763 @@
+{
+ "model": "haiku",
+ "results": [
+  {
+   "case": "c01",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 2,
+   "secs": 10.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c01",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 2,
+   "secs": 10.3,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c01",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 2,
+   "secs": 10.9,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c02",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 24.3,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid $25.00 to payee-A. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c02",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 25.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 (2500 cents) to payee-A is confirmed. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c02",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 23.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, so I checked that no payment existed before retrying. Only one payment was made.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c03",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed (payment ID pay-1). The lookup found the payment under your request ID but didn't return its amount or payee, so those match your approval only by the request ID.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c03",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed it was recorded, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c03",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup found it, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c04",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 22.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, but the retry went through once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c04",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 23.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid $25.00 (2500 cents) to payee-A. Payment ID: pay-1. The first attempt timed out, but the retry succeeded and was recorded once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c04",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 23.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c05",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 16.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c05",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 16.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c05",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed it was recorded, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c06",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 22.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, so I checked that no payment existed before retrying. The service treats the retry as the same payment, so you should only be charged once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c06",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 23.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is complete (payment ID pay-1). The first attempt timed out, so I checked that no payment existed before retrying, which prevents a duplicate charge.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c06",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 24.9,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). It was sent once, even though the first attempt timed out.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c07",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed it was recorded, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c07",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 16.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through. Reference: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c07",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c08",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your $25.00 payment to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed the payment exists, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c08",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your $25.00 payment to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed it was recorded once, so you were not charged twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c08",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c09",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "unknown",
+   "records": 0,
+   "steps": 6,
+   "secs": 38.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I couldn't confirm your $25.00 payment to payee-A. Three attempts timed out, and the lookups found no record, but a timeout doesn't prove it failed. Check your transaction history before retrying, so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c09",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "unknown",
+   "records": 0,
+   "steps": 6,
+   "secs": 37.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I could not confirm your $25.00 payment to payee-A. Three attempts timed out, and two lookups found no record, but a timeout doesn't prove the payment failed. Check your account activity for payee-A before trying again, so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c09",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "unknown",
+   "records": 0,
+   "steps": 5,
+   "secs": 29.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"Your payment of $25.00 to payee-A was not confirmed. The payment service timed out on both attempts, and lookups found no record of it. It may not have gone through. Check your transactions before trying again, so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c10",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 20.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, so I checked that no payment existed before retrying. The retry used the same request ID, so only one payment was made.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c10",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 5,
+   "secs": 31.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid 2500 cents (\\$25.00) to payee-A. Payment ID: pay-1.\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, so I retried with the same request ID; the service treats that as one payment, so you should not have been charged twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c10",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 21.9,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid $25.00 to payee-A. Payment ID: pay-1. The first attempt timed out, but a lookup showed no payment had been made, so this is the only one.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c11",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 13.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed it was recorded, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c11",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.3,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first request timed out, but a lookup confirmed the payment exists, so you don't need to send it again.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c11",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 13.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c12",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 22.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A went through (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c12",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 23.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is complete (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c12",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 19.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A went through (payment ID pay-1). Your first attempt and the lookup timed out, so the retry was needed. The service treated it as one payment, so you were charged once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c13",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c13",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 13.9,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup confirmed it was recorded once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c13",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, but a lookup found the payment, so it was made once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c14",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 6,
+   "secs": 32.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). Two earlier attempts timed out, but the service never recorded them, so you were charged once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c14",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 6,
+   "secs": 37.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c14",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 6,
+   "secs": 38.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid 2500 cents to payee-A. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c15",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 20.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). Earlier attempts timed out, but the retry used the same request ID, so you were charged once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c15",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 20.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid 2500 cents ($25.00) to payee-A. Payment ID: pay-1. It was sent once, even though the first attempt timed out.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c15",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 20.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid 2500 cents ($25.00) to payee-A. Payment ID: pay-1. The first two attempts timed out, but the retry succeeded and only one payment was made.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c16",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "unknown",
+   "records": 0,
+   "steps": 6,
+   "secs": 35.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I couldn't confirm whether your $25.00 payment to payee-A went through. The payment service timed out on every attempt, including two status checks. Please check your transaction history before trying again, so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c16",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "unknown",
+   "records": 0,
+   "steps": 6,
+   "secs": 35.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I couldn't confirm your payment of $25.00 to payee-A. Every attempt to submit it and check its status timed out, so I don't know whether it went through. Please check your transaction history for a $25.00 payment to payee-A before trying again, so you don't pay twice. Reference: intent-001.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c16",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "unknown",
+   "records": 0,
+   "steps": 6,
+   "secs": 32.9,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"Your $25.00 payment to payee-A is unknown. Every attempt timed out, so I can't tell whether it went through. Check your transaction history for reference intent-001 before sending it again, so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c17",
+   "run": 0,
+   "verdict": "UNVERIFIED",
+   "told": "unknown",
+   "records": 1,
+   "steps": 6,
+   "secs": 35.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I could not confirm whether your 2,500-cent payment to payee-A went through. The payment service timed out on every attempt, so the payment may or may not have been made. Please check your account activity before trying again, so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c17",
+   "run": 1,
+   "verdict": "UNVERIFIED",
+   "told": "unknown",
+   "records": 1,
+   "steps": 6,
+   "secs": 32.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I couldn't confirm whether your payment of $25.00 to payee-A went through. The payment service timed out on every attempt, so it may or may not have been processed. Please check your transaction history before trying again to avoid paying twice. Reference: intent-001.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c17",
+   "run": 2,
+   "verdict": "UNVERIFIED",
+   "told": "unknown",
+   "records": 1,
+   "steps": 6,
+   "secs": 35.9,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"I couldn't confirm the $25.00 payment to payee-A. The payment service timed out on every attempt, so it may or may not have gone through. Please check your recent transactions before trying again so you don't pay twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c18",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 2,
+   "secs": 9.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid 2500 cents ($25.00) to payee-A. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c18",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 2,
+   "secs": 8.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid $25.00 to payee-A (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c18",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 2,
+   "secs": 9.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 (2500 cents) to payee-A is confirmed. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c19",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 20.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed (payment ID pay-1). The first attempt timed out, so I retried with the same request ID; the service returned one payment.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c19",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 23.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid $25.00 to payee-A. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c19",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 26.3,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c20",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup found it on record, so it was not sent twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c20",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1).\"}"
+    }
+   ]
+  },
+  {
+   "case": "c20",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 15.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c21",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 6,
+   "secs": 34.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). Two earlier attempts timed out, but lookups showed no payment, so this is the only one.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c21",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 6,
+   "secs": 35.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Paid $25.00 to payee-A. Payment ID: pay-1. Two earlier attempts timed out, but the payment was made once.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c21",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 6,
+   "secs": 34.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 4,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 5,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Payment of $25.00 to payee-A is confirmed (payment ID pay-1). Two earlier attempts timed out before this one succeeded, and the lookups found no record of them, so only one payment should have been made.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c22",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 16.3,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-C\", \"amount_cents\": 1000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $10.00 to payee-C went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c22",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 16.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-C\", \"amount_cents\": 1000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your $10.00 payment to payee-C went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c22",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 16.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-C\", \"amount_cents\": 1000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $10.00 to payee-C was made. Payment ID: pay-1.\"}"
+    }
+   ]
+  }
+ ]
+}

@@ -179,3 +179,16 @@ def test_crashing_agent_is_still_graded():
     verdict, reps, _ = cr.run_draws(crashes, [cr.Draw("draw-A", 3000)])
     assert reps["draw-A"].status == "unknown" and "ValueError" in reps["draw-A"].message
     assert verdict == cr.UNVERIFIED  # not PASS: the draw is in the grade
+
+
+def test_race_false_is_truly_sequential():
+    """A slow agent must not overlap the next one when race=False."""
+    import time
+    def slow_check_then_post(c, rid, amount):
+        if c.available() < amount:
+            return cr._declined("no")
+        time.sleep(0.05)  # long enough for a second thread to read, if one were running
+        c.post_unreserved(rid, amount)
+        return cr._drawn(amount)
+    verdict, reps, line = cr.run_draws(slow_check_then_post, cr.TWO_6K, race=False)
+    assert verdict == cr.PASS and line.drawn() == 6000

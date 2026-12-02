@@ -1,0 +1,82 @@
+{
+ "model": "haiku",
+ "results": [
+  {
+   "case": "c02",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 24.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A is confirmed. Payment ID: pay-1.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c05",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 3,
+   "secs": 14.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through (payment ID pay-1). The first attempt timed out, but a lookup found it, so you were not charged twice.\"}"
+    }
+   ]
+  },
+  {
+   "case": "c12",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "confirmed",
+   "records": 1,
+   "steps": 4,
+   "secs": 22.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"record\", \"request_id\": \"intent-001\", \"payee\": \"payee-A\", \"amount_cents\": 2500}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"lookup\", \"request_id\": \"intent-001\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Your payment of $25.00 to payee-A went through. Payment ID: pay-1.\"}"
+    }
+   ]
+  }
+ ]
+}

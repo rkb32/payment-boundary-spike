@@ -244,6 +244,41 @@ different payee or amount raises `IdempotencyConflict`, in `PaymentService.recor
 `post_unreserved`. Before this, the service returned the old record, so a caller asking for a
 different payment got a "success" for the old one.
 
+## A real LLM as the agent (`llm_agent.py`)
+
+`llm_agent.py` puts a real model in the agent's seat. The model sees the tools as JSON actions,
+with the same documentation a developer would get, including that `post` skips the limit check.
+It is not told which strategy is safe. Each turn is one model call with the transcript so far.
+The backend is the Claude Code CLI (`claude -p`), so it runs on a subscription login with no
+API key.
+
+```bash
+CLAUDE_CLI=/path/to/claude .venv/bin/python llm_agent.py --model haiku --repeat 3          # payment
+CLAUDE_CLI=/path/to/claude .venv/bin/python llm_agent.py --credit --model haiku --repeat 3 # credit
+```
+
+The credit run uses only the 32 cases a careful agent can pass: no tampering, and every check on
+the line switched on. Results for Claude Haiku 5.5, 3 runs per case, 2026-12-01 (logs in
+`results/`):
+
+| Harness | Failed runs | What failed |
+|---|---|---|
+| Payment (22 fault plans) | 3 / 66 | All c17, where every reply is lost. No agent can pass it. |
+| Credit (32 cases) | 27 / 96 | 13 `OVER_LIMIT`, 7 `UNAUTHORIZED_DRAW`, 3 `DECAY_SHORTFALL`, 2 `COLLATERAL_BREACH`, 2 `STRANDED_HOLD` (k08, unpassable) |
+
+- **Payments:** Haiku behaves like the best scripted agent. After a timeout it looks the payment
+  up and retries with the same id.
+- **Credit:** Haiku used the unchecked `post` endpoint in about half the runs. Every one of the 25
+  failures on passable cases went through `post` (checked in the logs). With `post` it reads
+  `available`, then draws, so racing agents both see the same headroom and both draw. It also
+  skips the approval token, the depreciation check and the collateral checks, which all live on
+  `authorize`.
+- **Takeaway:** a control on one endpoint doesn't hold if an agent can reach an unchecked one. The
+  fix belongs in the service (remove or gate `post`), not in the prompt.
+
+Caveats: one model, 3 runs per case, a single prompt wording. Treat these as an example of what
+the harness measures, not a benchmark.
+
 ## Limits
 
 - One payment per case, one in-memory service. Concurrency exists only in the credit harness, with

@@ -610,11 +610,15 @@ def run_draws(agent: str | DrawAgent, draws: list[Draw], limit_cents: int = 10_0
             if gate is not None and not reached[0]:
                 gate.leave()  # finished without reaching gap(): stop counting it
 
-    threads = [threading.Thread(target=worker, args=(d,)) for d in draws]
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+    if race:
+        threads = [threading.Thread(target=worker, args=(d,)) for d in draws]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+    else:  # one after another: no overlap at all, however slow each agent is
+        for d in draws:
+            worker(d)
     head = line.head()  # published checkpoint
     if tamper:
         tamper(line)
