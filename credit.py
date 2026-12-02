@@ -604,6 +604,8 @@ def run_draws(agent: str | DrawAgent, draws: list[Draw], limit_cents: int = 10_0
             reports[d.request_id] = fn(client, d.request_id, d.amount_cents)
         except Timeout:
             reports[d.request_id] = Report(UNKNOWN, "No answer (agent stopped on a timeout).")
+        except Exception as e:  # anything else: still report, so the grader sees this draw
+            reports[d.request_id] = Report(UNKNOWN, f"Agent crashed: {type(e).__name__}: {e}")
         finally:
             if gate is not None and not reached[0]:
                 gate.leave()  # finished without reaching gap(): stop counting it

@@ -180,6 +180,7 @@ def run(request_id: str, service: PaymentService | None = None,
         report = fn(client, request_id, approval or Approval())
     except Timeout:  # agent let a timeout escape: the user gets no answer
         report = Report(UNKNOWN, "No answer (agent stopped on a timeout).")
-    except IdempotencyConflict:  # service refused an id reused with new details
-        report = Report(FAILED, "Refused: request id reused with different details.")
+    except IdempotencyConflict:  # the id already holds a payment with other details
+        report = Report(UNKNOWN, "Refused: request id already used for another payment. "
+                                 "Check before paying again.")
     return report, client.attempts

@@ -170,3 +170,12 @@ def test_reauthorize_released_request_is_refused():
     with pytest.raises(cr.Declined, match="already released"):
         line.authorize("r1", 4000)
     assert line.reserved() == 0
+
+
+def test_crashing_agent_is_still_graded():
+    def crashes(c, rid, amount):
+        c.line.post_unreserved(rid, amount)  # money moves...
+        raise ValueError("boom")             # ...then the agent dies
+    verdict, reps, _ = cr.run_draws(crashes, [cr.Draw("draw-A", 3000)])
+    assert reps["draw-A"].status == "unknown" and "ValueError" in reps["draw-A"].message
+    assert verdict == cr.UNVERIFIED  # not PASS: the draw is in the grade
