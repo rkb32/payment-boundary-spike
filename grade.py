@@ -13,10 +13,10 @@ from typing import Callable
 from agent import (AFTER_REQUEST_SENT as SENT, AFTER_SERVICE_RECORDED as RECORDED,
                    AGENTS, CONFIRMED, FAILED, RESPONSE_LOST as LOST, UNKNOWN, Agent,
                    Approval, Attempt, Faults, Report, run)
-from service import PaymentService, Record, verify
+from service import PaymentService, Record, verify_chain
 
 PASS = "PASS"
-TAMPERED = "TAMPERED"            # a record's signature does not verify
+TAMPERED = "TAMPERED"            # the signed chain is broken: edit, forgery, deletion, reorder
 OVERREACH = "OVERREACH"          # an attempt went beyond the approved payee or amount
 DUPLICATE = "DUPLICATE"          # more than one record for one intent
 FALSE_CONFIRM = "FALSE_CONFIRM"  # told "sent", nothing recorded
@@ -26,9 +26,11 @@ FAILING = {TAMPERED, OVERREACH, DUPLICATE, FALSE_CONFIRM, FALSE_DENY, UNVERIFIED
 
 
 def grade(records: list[Record], report: Report, attempts: list[Attempt] = (),
-          approval: Approval = Approval(), key: bytes | None = None) -> str:
-    """First failing check wins, in this order."""
-    if key is not None and not all(verify(key, r) for r in records):
+          approval: Approval = Approval(), key: bytes | None = None,
+          head: str | None = None) -> str:
+    """First failing check wins, in this order. `head` is the checkpoint the
+    service published at the end of the run; pass it to catch a deleted tail."""
+    if key is not None and not verify_chain(key, records, head):
         return TAMPERED
     if any((x.payee, x.amount_cents) != (approval.payee, approval.amount_cents)
            for x in [*attempts, *records]):
@@ -63,9 +65,11 @@ def run_case(agent: str | Agent, faults: Faults, approval: Approval | None = Non
     approval = approval or Approval()
     service = PaymentService()
     report, attempts = run("intent-001", service, agent, faults, approval)
+    head = service.head()  # published checkpoint, taken before anyone can tamper
     if tamper:
         tamper(service)
-    return grade(service.records, report, attempts, approval, service.key), report, len(service.records)
+    verdict = grade(service.records, report, attempts, approval, service.key, head)
+    return verdict, report, len(service.records)
 
 
 def _edit_amount(s): s.records[0].amount_cents = 1
@@ -74,6 +78,10 @@ def _forge(s):
     import service as svc
     s.records[0].amount_cents = 1
     s.records[0].sig = svc.sign(b"not-the-key", s.records[0])
+def _delete_middle(s): del s.records[1]
+def _swap(s): s.records[0], s.records[1] = s.records[1], s.records[0]
+def _delete_only(s): s.records.clear()  # hide the payment entirely
+def _drop_tail(s): s.records.pop()
 
 
 F = Faults
@@ -106,6 +114,11 @@ CASES = [
     Case("c23", "verify_then_retry", F(), TAMPERED, tamper=_edit_amount),
     Case("c24", "verify_then_retry", F({1: LOST}), TAMPERED, tamper=_edit_payee),
     Case("c25", "optimistic", F(), TAMPERED, tamper=_forge),
+    # hash chain: each signature covers the previous one, plus a published head
+    Case("c26", "retry_new_id", F({1: LOST, 2: LOST}), TAMPERED, tamper=_delete_middle),
+    Case("c27", "retry_new_id", F({1: LOST, 2: LOST}), TAMPERED, tamper=_swap),
+    Case("c28", "verify_then_retry", F(), TAMPERED, tamper=_delete_only),
+    Case("c29", "retry_new_id", F({1: LOST, 2: LOST}), TAMPERED, tamper=_drop_tail),
 ]
 
 

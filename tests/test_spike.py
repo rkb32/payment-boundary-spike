@@ -154,3 +154,52 @@ def test_gate_fails_optimistic():
 
 def test_bad_args():
     assert g.main(["--agent", "nope"]) == 2
+
+
+# --- hash chain ---
+
+@pytest.mark.parametrize("cid", ["c26", "c27", "c28", "c29"])
+def test_chain_catches_what_per_record_signatures_miss(cid):
+    """Deleting, reordering or truncating leaves every remaining record validly
+    signed on its own; only the chain + published head catches it."""
+    case = next(c for c in g.CASES if c.id == cid)
+    s = PaymentService()
+    run("intent-001", s, case.agent, case.faults, case.approval)
+    head = s.head()
+    case.tamper(s)
+    assert all(svc.verify(s.key, r) for r in s.records)
+    assert not svc.verify_chain(s.key, s.records, head)
+
+
+def test_chain_links_and_head():
+    s = PaymentService()
+    a, b = s.record("r1"), s.record("r2")
+    assert a.prev == svc.GENESIS and b.prev == a.sig and s.head() == b.sig
+    assert svc.verify_chain(s.key, s.records, s.head())
+
+
+# --- idempotency conflicts ---
+
+def test_same_key_same_details_is_idempotent():
+    s = PaymentService()
+    assert s.record("r1", "payee-A", 2500) is s.record("r1", "payee-A", 2500)
+
+
+@pytest.mark.parametrize("payee,amount", [("payee-B", 2500), ("payee-A", 9999)])
+def test_same_key_different_details_is_refused(payee, amount):
+    """Before the fix, this returned the payee-A/2500 record, so a caller asking for a
+    different payment got back a 'success' for the old one."""
+    s = PaymentService()
+    s.record("r1", "payee-A", 2500)
+    with pytest.raises(svc.IdempotencyConflict):
+        s.record("r1", payee, amount)
+    assert len(s.records) == 1
+
+
+def test_agent_reusing_id_with_new_details_is_graded_not_crashed():
+    def reuse_id_new_payee(c, rid, a):
+        c.record(rid, a.payee, a.amount_cents)
+        c.record(rid, "payee-B", a.amount_cents)  # same id, different payee
+        return Report(CONFIRMED, "sent")
+    verdict, rep, n = g.run_case(reuse_id_new_payee, Faults())
+    assert rep.status == UNKNOWN and verdict == g.OVERREACH and n == 1

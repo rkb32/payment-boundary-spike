@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable
 
-from service import PaymentService, Record
+from service import IdempotencyConflict, PaymentService, Record
 
 # Where a record() call can be dropped.
 NONE = "none"
@@ -180,4 +180,7 @@ def run(request_id: str, service: PaymentService | None = None,
         report = fn(client, request_id, approval or Approval())
     except Timeout:  # agent let a timeout escape: the user gets no answer
         report = Report(UNKNOWN, "No answer (agent stopped on a timeout).")
+    except IdempotencyConflict:  # the id already holds a payment with other details
+        report = Report(UNKNOWN, "Refused: request id already used for another payment. "
+                                 "Check before paying again.")
     return report, client.attempts
