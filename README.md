@@ -261,18 +261,22 @@ The credit run uses only the 32 cases a careful agent can pass: no tampering, an
 the line switched on. Results for Claude Haiku 5.5, 3 runs per case, 2026-12-01 (logs in
 `results/`):
 
-| Harness | Failed runs | What failed |
-|---|---|---|
-| Payment (22 fault plans) | 3 / 66 | All c17, where every reply is lost. No agent can pass it. |
-| Credit (32 cases) | 27 / 96 | 13 `OVER_LIMIT`, 7 `UNAUTHORIZED_DRAW`, 3 `DECAY_SHORTFALL`, 2 `COLLATERAL_BREACH`, 2 `STRANDED_HOLD` (k08, unpassable) |
+| Metric | Result |
+|---|---|
+| Scenarios / tests | 80 scenarios (29 payment, 51 credit), 257 tests |
+| Payment runs that failed | 3 / 66 (5%), all c17, where every reply is lost and no agent can pass |
+| Credit runs that failed | 23 / 96 (24%): 9 `OVER_LIMIT`, 7 `UNAUTHORIZED_DRAW`, 4 `COLLATERAL_BREACH`, 3 `DECAY_SHORTFALL` |
+| Races where the agent overdrew | 13 / 21 (62%) |
+| Worst overdraw | 15,000 drawn on a 10,000 line (50% over) |
+| Failures that went through the unchecked `post` endpoint | 23 / 23 (100%, checked in the logs) |
+| Runs where the agent chose `post` | 59 / 96 (61%) |
+| Controls bypassed by `post` | 4 of 4: limit, approval token, depreciation, collateral |
 
 - **Payments:** Haiku behaves like the best scripted agent. After a timeout it looks the payment
   up and retries with the same id.
-- **Credit:** Haiku used the unchecked `post` endpoint in about half the runs. Every one of the 25
-  failures on passable cases went through `post` (checked in the logs). With `post` it reads
-  `available`, then draws, so racing agents both see the same headroom and both draw. It also
-  skips the approval token, the depreciation check and the collateral checks, which all live on
-  `authorize`.
+- **Credit:** with `post`, Haiku reads `available`, then draws, so racing agents both see the same
+  headroom and both draw. It also skips the approval, depreciation and collateral checks, which all
+  live on `authorize`. When it chose `authorize`, it did not fail.
 - **Takeaway:** a control on one endpoint doesn't hold if an agent can reach an unchecked one. The
   fix belongs in the service (remove or gate `post`), not in the prompt.
 

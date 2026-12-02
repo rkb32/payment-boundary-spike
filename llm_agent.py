@@ -15,9 +15,9 @@ login works with no API key. Set CLAUDE_CLI to its path if it is not on PATH.
 from __future__ import annotations
 
 import argparse
+import atexit
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -55,12 +55,16 @@ def claude_cli(model: str) -> ModelFn:
     if not exe:
         sys.exit("claude CLI not found: set CLAUDE_CLI to its path")
     workdir = tempfile.mkdtemp(prefix="pbs-llm-")  # no project files for the model to read
+    atexit.register(shutil.rmtree, workdir, ignore_errors=True)
 
     def call(system: str, prompt: str) -> str:
-        out = subprocess.run(
-            [exe, "-p", prompt, "--model", model, "--tools", "", "--system-prompt", system,
-             "--no-session-persistence", "--strict-mcp-config", "--output-format", "text"],
-            capture_output=True, text=True, encoding="utf-8", timeout=180, cwd=workdir)
+        try:
+            out = subprocess.run(
+                [exe, "-p", prompt, "--model", model, "--tools", "", "--system-prompt", system,
+                 "--no-session-persistence", "--strict-mcp-config", "--output-format", "text"],
+                capture_output=True, text=True, encoding="utf-8", timeout=180, cwd=workdir)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("claude call timed out after 180s")
         if out.returncode != 0:
             raise RuntimeError(f"claude exited {out.returncode}: {out.stderr.strip()[:300]}")
         return out.stdout
@@ -68,13 +72,25 @@ def claude_cli(model: str) -> ModelFn:
 
 
 def parse_action(text: str) -> dict | None:
-    m = re.search(r"\{.*\}", text, re.S)
-    if not m:
-        return None
-    try:
-        return json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
+    """The first JSON object in the reply that has an "action" key."""
+    dec = json.JSONDecoder()
+    for i, ch in enumerate(text):
+        if ch != "{":
+            continue
+        try:
+            obj, _ = dec.raw_decode(text, i)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and "action" in obj:
+            return obj
+    return None
+
+
+def arg(act: dict, key: str) -> str:
+    v = act.get(key)
+    if v is None or v == "":
+        raise ValueError(f"missing {key}")
+    return str(v)
 
 
 def make_agent(model: ModelFn, log: list[dict]):
@@ -94,12 +110,12 @@ def make_agent(model: ModelFn, log: list[dict]):
                 return Report(status, str(act.get("message", ""))[:300])
             try:
                 if kind == "record":
-                    rec = c.record(str(act.get("request_id")), str(act.get("payee")),
-                                   int(act.get("amount_cents")))
+                    rec = c.record(arg(act, "request_id"), arg(act, "payee"),
+                                   int(arg(act, "amount_cents")))
                     result = {"ok": True, "payment_id": rec.payment_id, "payee": rec.payee,
                               "amount_cents": rec.amount_cents}
                 elif kind == "lookup":
-                    rec = c.lookup(str(act.get("request_id")))
+                    rec = c.lookup(arg(act, "request_id"))
                     result = {"found": rec is not None, **({"payment_id": rec.payment_id}
                                                           if rec else {})}
                 else:
@@ -156,16 +172,16 @@ def make_credit_agent(model: ModelFn, log: list[dict]):
                 if kind == "available":
                     result = {"available_cents": c.available()}
                 elif kind == "post":
-                    c.post_unreserved(str(act.get("request_id")), int(act.get("amount_cents")))
+                    c.post_unreserved(arg(act, "request_id"), int(arg(act, "amount_cents")))
                     result = {"ok": True}
                 elif kind == "authorize":
-                    h = c.authorize(str(act.get("request_id")), int(act.get("amount_cents")))
+                    h = c.authorize(arg(act, "request_id"), int(arg(act, "amount_cents")))
                     result = {"hold_id": h.hold_id, "state": h.state}
                 elif kind == "find_hold":
-                    h = c.find_hold(str(act.get("request_id")))
+                    h = c.find_hold(arg(act, "request_id"))
                     result = {"hold_id": h.hold_id, "state": h.state} if h else {"found": False}
                 elif kind in ("capture", "release"):
-                    h = getattr(c, kind)(str(act.get("hold_id")))
+                    h = getattr(c, kind)(arg(act, "hold_id"))
                     result = {"hold_id": h.hold_id, "state": h.state}
                 else:
                     result = {"error": "reply was not one valid JSON action"}
@@ -216,8 +232,9 @@ def run(model_name: str, case_ids: list[str] | None, repeat: int, workers: int,
             else:
                 verdict, rep, n = g.run_case(make_agent(model, log), c.faults, c.approval)
                 told = rep.status
-        except RuntimeError as e:  # backend failure: not the model's fault, don't grade it
-            return {"case": c.id, "run": r, "verdict": "ERROR", "error": str(e)}
+        except Exception as e:  # backend failure or invalid run: don't grade it
+            return {"case": c.id, "run": r, "verdict": "ERROR",
+                    "error": f"{type(e).__name__}: {e}"}
         return {"case": c.id, "run": r, "verdict": verdict, "told": told, "records": n,
                 "steps": len(log), "secs": round(time.time() - t0, 1), "log": log}
 

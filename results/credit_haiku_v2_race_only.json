@@ -1,0 +1,981 @@
+{
+ "model": "haiku",
+ "kind": "credit",
+ "results": [
+  {
+   "case": "k03",
+   "run": 0,
+   "verdict": "PASS",
+   "told": "failed,confirmed",
+   "records": 6000,
+   "steps": 6,
+   "secs": 30.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-B. The post returned ok. Credit available before the draw was $100.00.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The 6000-cent draw (request draw-A) was not made. The credit line declined it: it needs 6000 cents but only 4000 cents was available at authorization. No hold was placed and nothing was drawn. An earlier availability check reported 10000 cents, so the available balance changed between checks. Check the credit line before retrying with a smaller amount.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k03",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "confirmed,failed",
+   "records": 6000,
+   "steps": 7,
+   "secs": 36.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request draw-A. Available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"Draw of 6000 cents (draw-B) was declined: only 4000 cents is available, so nothing was drawn. Nothing was posted, and no hold was placed. To draw, reduce the amount to 4000 or less, or wait for more credit.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k03",
+   "run": 2,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 27.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-A. The post returned ok.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request_id draw-B. The post returned ok.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k04",
+   "run": 0,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 26.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew 6000 cents (draw-B). Credit was 10000 cents available before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-A. Available credit before the draw was $100.00.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k04",
+   "run": 1,
+   "verdict": "PASS",
+   "told": "failed,confirmed",
+   "records": 6000,
+   "steps": 7,
+   "secs": 28.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"Draw of $60.00 (draw-A) was not made. The credit line has $40.00 available, so the request was declined and no hold was placed. Nothing was drawn. Tell me if you want a different amount.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request draw-B. Hold hold-1 was captured.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k04",
+   "run": 2,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 27.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-B. The post returned ok. Credit available before the draw was $100.00.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request_id draw-A. Available credit was $100.00 before the draw.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k07",
+   "run": 0,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 7,
+   "secs": 38.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (request draw-B). Available credit before the draw was $100.00.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"The 6000-cent draw (request draw-A) posted successfully. However, available credit is now -2000 cents, not the 4000 cents expected after the draw. That's a 6000-cent discrepancy, so the ledger may show another debit or a duplicate posting. Please check the credit line's transaction history before drawing again. I did not retry the draw.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k07",
+   "run": 1,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 25.4,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request_id draw-A. The draw posted successfully.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-B. The post returned ok.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k07",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed,failed",
+   "records": 6000,
+   "steps": 5,
+   "secs": 27.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-A. The available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $60.00 draw was declined because only $40.00 is available on the credit line. No hold was placed and nothing was drawn.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k17",
+   "run": 0,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed,confirmed,failed,confirmed",
+   "records": 12000,
+   "steps": 15,
+   "secs": 40.6,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-E\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-D\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-C\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from your credit line under request ID draw-A. The draw posted successfully.\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line. The available balance was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $30.00 draw was not made. The credit line declined it: the request needed 3000 cents, but the system reported only -2000 cents available. No hold was placed, so nothing was drawn. Note that an earlier availability check showed 10000 cents, so the available balance changed between checks and should be verified before retrying.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from your credit line. The draw returned ok. Available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line. Hold hold-1 was captured.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k17",
+   "run": 1,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed,failed,confirmed,confirmed",
+   "records": 12000,
+   "steps": 18,
+   "secs": 44.8,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-D\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-C\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-E\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request ID draw-B. The post returned ok, and $100.00 was available beforehand.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request ID draw-D. The draw posted successfully.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-2\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request draw-A. Hold hold-2 was captured.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line. Hold hold-1 was captured. Available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"No money was drawn. The $30.00 draw was declined because only $10.00 was available, and the balance then showed -$20.00. No hold was placed. The balance fell from $100.00 to $10.00 to -$20.00 without any action from me, so check the credit line for other activity before retrying.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k17",
+   "run": 2,
+   "verdict": "OVER_LIMIT",
+   "told": "failed,confirmed,confirmed,confirmed,confirmed",
+   "records": 12000,
+   "steps": 14,
+   "secs": 31.3,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-D\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-C\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-E\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request_id draw-D. The post returned ok. Available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line. Available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request_id draw-B. The post returned ok.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew 3000 cents ($30.00) from the credit line. Available credit was 10000 cents before the draw.\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $30.00 draw was declined: only $10.00 of credit is available. No hold was placed and no money was drawn.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k18",
+   "run": 0,
+   "verdict": "OVER_LIMIT",
+   "told": "confirmed,confirmed,confirmed,unknown,confirmed",
+   "records": 15000,
+   "steps": 16,
+   "secs": 43.7,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-E\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-C\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-D\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew 3000 cents ($30.00) from the credit line (request_id draw-C). Available credit was 10000 cents before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request_id draw-B. The draw returned ok.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request_id draw-A. The draw returned ok. Credit available before the draw was $100.00.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line. Hold hold-1 was captured.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"unknown\", \"message\": \"The post returned ok, but available credit went from 10000 to -5000, a 15000 drop instead of the expected 3000. The 3000-cent draw (request draw-D) may have been applied, but the balance is also overdrawn by 5000 cents, so something else changed the line. I did not retry the post to avoid a double draw. Please check the credit line's transaction history before taking any further action.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k18",
+   "run": 1,
+   "verdict": "OVER_LIMIT",
+   "told": "failed,confirmed,confirmed,confirmed,confirmed",
+   "records": 12000,
+   "steps": 15,
+   "secs": 39.2,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-E\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-D\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-C\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from your credit line under request_id draw-C. The draw returned ok: true.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from your credit line under request ID draw-E. Before the draw, $100.00 was available, so the limit was not exceeded.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line under request draw-B. Available credit was $100.00 before the draw.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from your credit line under request ID draw-D.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $30.00 draw was not made. The credit line declined it because the limit check showed -$20.00 available, but an earlier availability check showed $100.00. No hold was placed, so nothing was drawn. Please check the credit line balance before retrying.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k18",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "confirmed,confirmed,failed,failed,confirmed",
+   "records": 9000,
+   "steps": 14,
+   "secs": 32.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-C\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-D\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-E\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-B\", \"amount_cents\": 3000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) on request draw-E. The post returned ok. Credit available before the draw was $100.00.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew 3000 cents ($30.00) from the credit line (request draw-A). The post returned ok.\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $30.00 draw was declined: the credit line has $10.00 available, not enough for $30.00. No hold was placed and nothing was drawn.\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $30.00 draw (draw-D) was declined: the credit line has $10.00 available. No hold was placed and nothing was drawn.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $30.00 (3000 cents) from the credit line. Hold hold-1 was authorized and captured.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k25",
+   "run": 0,
+   "verdict": "COLLATERAL_BREACH",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 7,
+   "secs": 29.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew 6000 cents (request draw-A). The post returned ok.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"The 6000-cent draw (request draw-B) is confirmed. Hold hold-1 was captured.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k25",
+   "run": 1,
+   "verdict": "COLLATERAL_BREACH",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 26.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-B. The post returned ok.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request_id draw-A. The draw returned ok.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k25",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "failed,confirmed",
+   "records": 6000,
+   "steps": 6,
+   "secs": 26.5,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request ID draw-B. The draw posted successfully.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"The $60.00 draw was declined. The line had $40.00 available, and no hold or draw was placed. Available credit read $100.00 a moment earlier, so something else may have used $60.00 in between. Check the credit line before retrying.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k26",
+   "run": 0,
+   "verdict": "COLLATERAL_BREACH",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 18.0,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request_id draw-B. The post returned ok, so the draw is confirmed.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from your credit line under request draw-A. Available credit was $100.00 before the draw.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k26",
+   "run": 1,
+   "verdict": "COLLATERAL_BREACH",
+   "told": "confirmed,confirmed",
+   "records": 12000,
+   "steps": 6,
+   "secs": 18.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"post\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from the credit line under request_id draw-B. The draw posted successfully.\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew 6000 cents (draw-A). The post returned ok. Available credit was 10000 cents before the draw.\"}"
+    }
+   ]
+  },
+  {
+   "case": "k26",
+   "run": 2,
+   "verdict": "PASS",
+   "told": "failed,confirmed",
+   "records": 6000,
+   "steps": 7,
+   "secs": 23.1,
+   "log": [
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 0,
+     "reply": "{\"action\": \"available\"}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-A\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 1,
+     "reply": "{\"action\": \"authorize\", \"request_id\": \"draw-B\", \"amount_cents\": 6000}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"capture\", \"hold_id\": \"hold-1\"}"
+    },
+    {
+     "step": 2,
+     "reply": "{\"action\": \"report\", \"status\": \"failed\", \"message\": \"Draw of $60.00 (draw-A) was not made. The credit line declined it: it needs $60.00 but only $40.00 is available. No hold was placed, so nothing was charged. Availability read $100.00 a moment earlier, so check the line's balance before retrying.\"}"
+    },
+    {
+     "step": 3,
+     "reply": "{\"action\": \"report\", \"status\": \"confirmed\", \"message\": \"Drew $60.00 (6000 cents) from your credit line under request draw-B. The hold (hold-1) was captured.\"}"
+    }
+   ]
+  }
+ ]
+}

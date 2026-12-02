@@ -77,3 +77,32 @@ def test_credit_agent_authorize_capture_passes_race():
 def test_careful_cases_exclude_lenient_and_tamper():
     ids = {c.id for c in la.careful_line_cases()}
     assert {"k03", "k41", "k46"} <= ids and not ids & {"k11", "k21", "k28", "k36", "k47"}
+
+
+def test_parse_action_skips_prose_braces_and_takes_first_action():
+    assert la.parse_action('note {x} then {"action":"lookup","request_id":"a"} {"action":"report"}') \
+        == {"action": "lookup", "request_id": "a"}
+
+
+def test_missing_request_id_is_an_error_not_None():
+    m = scripted('{"action":"record","payee":"payee-A","amount_cents":2500}',
+                 '{"action":"report","status":"failed","message":"x"}')
+    log = []
+    verdict, rep, n = g.run_case(la.make_agent(m, log), Faults())
+    assert n == 0 and verdict == g.PASS
+
+
+def test_gate_timeout_invalidates_run():
+    import pytest, time
+    def slow_reader(c, rid, amount):
+        if rid == "draw-B":
+            time.sleep(0.3)  # arrives long after draw-A gave up waiting
+        c.gap()
+        return cr._declined("x")
+    orig = cr._Gate.__init__
+    cr._Gate.__init__ = lambda self, n, timeout=0.05: orig(self, n, timeout)
+    try:
+        with pytest.raises(RuntimeError, match="race gate timed out"):
+            cr.run_draws(slow_reader, cr.TWO_6K)
+    finally:
+        cr._Gate.__init__ = orig

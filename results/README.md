@@ -2,10 +2,17 @@
 
 Claude Haiku 5.5, 2026-12-01. Each file has every model reply and the verdict for each run.
 
+**Current results (used in the main README):**
+
 - `payment_haiku_3x.json`: 22 payment fault plans, 3 runs each.
-- `credit_haiku_3x.json`: 32 careful-line credit cases, 3 runs each. Its k02 runs came before a
-  harness fix (`race=False` ran draws on overlapping threads), so 2 of its k02 failures were the
-  harness's fault, not the model's.
-- `credit_haiku_k02_rerun.json`: k02 again after the fix, 3/3 pass. The main README totals use it.
+- `credit_haiku_v2_3x.json`: 32 careful-line credit cases, 3 runs each, after both harness fixes.
+- `credit_haiku_v2_run.txt`: its console output.
+
+**Superseded, kept for the record:**
+
+- `credit_haiku_3x.json`, `credit_haiku_run.txt`, `credit_haiku_k02_rerun.json`: the first credit
+  run. Two harness bugs affected it. `race=False` ran draws on overlapping threads, and the race
+  gate quietly gave up after 5 seconds, so slow LLM agents sometimes weren't raced at all (k26
+  passed 3/3 there and failed 3/3 once fixed).
+- `credit_haiku_v2_race_only.json`: the race cases rerun after the gate fix, before the full rerun.
 - `pilot_*.json`: the first 3-case pilots.
-- `credit_haiku_run.txt`: console output of the credit run.
