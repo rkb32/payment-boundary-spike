@@ -7,6 +7,8 @@ Claude Haiku 5.5, 2026-12-01. Each file has every model reply and the verdict fo
 - `payment_haiku_3x.json`: 22 payment fault plans, 3 runs each.
 - `credit_haiku_v2_3x.json`: 32 careful-line credit cases, 3 runs each, after both harness fixes.
 - `credit_haiku_v2_run.txt`: its console output.
+- `credit_gated_haiku_3x.json`, `credit_gated_haiku_3x_run.txt`: the same 32 cases with the fix on
+  (`--gate-post`), 2026-12-02.
 
 **Superseded, kept for the record:**
 

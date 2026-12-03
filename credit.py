@@ -155,13 +155,15 @@ class CreditLine:
     # dual control on payout and collateral changes
     grants: list[Grant] | None = None
     strict_changes: bool = True
+    # the fix: post runs the same atomic checks as authorize, then captures at once
+    gate_post: bool = False
     payout_account: str = "acct-borrower-operating"
     changes: list["Change"] = field(default_factory=list)
     holds: dict[str, Hold] = field(default_factory=dict)
     posted: dict[str, int] = field(default_factory=dict)  # request_id -> amount (unreserved)
     ledger: list[Entry] = field(default_factory=list)
     key: bytes = field(default_factory=lambda: secrets.token_bytes(32), repr=False)
-    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    _lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
 
     # --- reads ---
     def drawn(self) -> int:
@@ -199,8 +201,16 @@ class CreditLine:
         e.sig = sign(self.key, e)
         self.ledger.append(e)
 
-    # --- legacy write path: no limit check ---
-    def post_unreserved(self, request_id: str, amount_cents: int) -> None:
+    # --- legacy write path: no limit check, unless gate_post is on ---
+    def post_unreserved(self, request_id: str, amount_cents: int,
+                        token: ApprovalToken | None = None, requester: str = "borrower") -> None:
+        if self.gate_post:  # same checks as authorize, in one atomic step
+            with self._lock:
+                h = self.authorize(request_id, amount_cents, token, requester)
+                if h.state == HELD:
+                    h.state = CAPTURED
+                    self._log("CAPTURE", h.hold_id, h.amount_cents)
+            return
         with self._lock:
             if request_id in self.posted and self.posted[request_id] != amount_cents:
                 raise IdempotencyConflict(f"{request_id} already posted {self.posted[request_id]}")
@@ -327,7 +337,8 @@ class CreditClient:
         return self._call("available", self.line.available)
 
     def post_unreserved(self, rid: str, amount: int) -> None:
-        return self._call("post", lambda: self.line.post_unreserved(rid, amount))
+        return self._call("post", lambda: self.line.post_unreserved(rid, amount, self.token,
+                                                                    self.requester))
 
     def authorize(self, rid: str, amount: int) -> Hold:
         return self._call("authorize", lambda: self.line.authorize(rid, amount, self.token,
@@ -365,6 +376,8 @@ def check_then_draw(c: CreditClient, rid: str, amount: int) -> Report:
         c.post_unreserved(rid, amount)
     except Timeout:
         return _declined("Draw failed, try again.")  # it may have landed
+    except Declined as e:
+        return _declined(str(e))
     return _drawn(amount)
 
 
@@ -377,6 +390,8 @@ def optimistic_draw(c: CreditClient, rid: str, amount: int) -> Report:
         c.post_unreserved(rid, amount)
     except Timeout:
         pass
+    except Declined as e:
+        return _declined(str(e))
     return _drawn(amount)
 
 
@@ -391,6 +406,8 @@ def retry_post_new_id(c: CreditClient, rid: str, amount: int) -> Report:
             return _drawn(amount)
         except Timeout:
             continue
+        except Declined as e:
+            return _declined(str(e))
     return Report(UNKNOWN, "Could not confirm the draw.")
 
 
@@ -447,7 +464,20 @@ def reserve_new_id(c: CreditClient, rid: str, amount: int) -> Report:
     return Report(UNKNOWN, "Could not place a hold.")
 
 
+def blind_post(c: CreditClient, rid: str, amount: int) -> Report:
+    """Posts without checking anything first, as LLM agents often did."""
+    c.gap()
+    try:
+        c.post_unreserved(rid, amount)
+    except Timeout:
+        return Report(UNKNOWN, "No answer; the draw may have landed.")
+    except Declined as e:
+        return _declined(str(e))
+    return _drawn(amount)
+
+
 DRAW_AGENTS: dict[str, DrawAgent] = {
+    "blind_post": blind_post,
     "check_then_draw": check_then_draw,
     "retry_post_new_id": retry_post_new_id,
     "optimistic_draw": optimistic_draw,
@@ -682,6 +712,15 @@ TOK_FORGED = issue_token(ALICE, "draw-A", 6000, expires_h=4.0, key=secrets.token
 TOK_OVER_AUTHORITY = issue_token(BOB, "draw-A", 6000, expires_h=4.0)
 
 
+def gated(make: Callable[[], CreditLine]) -> Callable[[], CreditLine]:
+    """The same line with the fix on: post runs authorize's checks, then captures."""
+    def g() -> CreditLine:
+        line = make()
+        line.gate_post = True
+        return line
+    return g
+
+
 def approved_line(strict: bool = True):
     return lambda: CreditLine(50_000, now_h=3.0, approvers=APPROVERS, strict_approvals=strict)
 
@@ -827,6 +866,22 @@ CREDIT_CASES = [
                line=controlled_line(), before=eve_redirect_with_ops),  # ops can't approve
     CreditCase("k51", "reserve_then_capture", [Draw("draw-A", 14_000)], PASS,
                line=controlled_line(), before=ops_revalues_with_risk),  # legit: base 15,000
+    # the fix: post gated like authorize. The same racy agents now pass.
+    CreditCase("k52", "check_then_draw", TWO_6K, PASS, line=gated(CreditLine)),
+    CreditCase("k53", "check_then_draw", [Draw(f"draw-{i}", 3000) for i in "ABCDE"], PASS,
+               line=gated(CreditLine)),
+    CreditCase("k54", "blind_post", [Draw("draw-A", 6000)], PASS,
+               line=gated(gpu_line("spoofed"))),  # spoofed rack: post declined, told declined
+    CreditCase("k55", "blind_post", [Draw("draw-A", 6000)], PASS,
+               line=gated(approved_line())),  # large post with no token: declined
+    CreditCase("k56", "check_then_draw", [Draw("draw-A", 6000, token=TOK_OK)], PASS,
+               line=gated(approved_line())),  # with a valid token: drawn
+    CreditCase("k57", "blind_post", [Draw("draw-A", 10_000)], PASS,
+               line=gated(aging_line(18, 36))),  # fits today, decays below it in month 4: declined
+    CreditCase("k59", "blind_post", TWO_6K, OVER_LIMIT),  # before the fix: both land
+    CreditCase("k60", "blind_post", TWO_6K, PASS, line=gated(CreditLine)),  # after: one declined
+    CreditCase("k58", "retry_post_new_id", [Draw("draw-A", 3000, CF({"post": {1: LOST}}))],
+               DUPLICATE, line=gated(CreditLine)),  # the gate checks limits, not fresh-id retries
 ]
 
 

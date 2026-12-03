@@ -8,6 +8,7 @@ one model call with the full transcript so far.
   python llm_agent.py                         payment: every non-tamper case once (haiku)
   python llm_agent.py --model sonnet --repeat 3 --cases c05,c07
   python llm_agent.py --credit                credit: every case a careful agent can pass
+  python llm_agent.py --credit --gate-post    the same cases with the fix on
 
 Backend: the Claude Code CLI in headless mode (`claude -p`), so a subscription
 login works with no API key. Set CLAUDE_CLI to its path if it is not on PATH.
@@ -204,12 +205,14 @@ def careful_line_cases() -> list[cr.CreditCase]:
     def strict(c):
         l = c.line() if c.line else cr.CreditLine()
         return all([l.strict_collateral, l.verify_telemetry, l.strict_approvals,
-                    l.depreciate, l.check_term, l.strict_changes])
-    return [c for c in cr.CREDIT_CASES if not c.tamper and strict(c)]
+                    l.depreciate, l.check_term, l.strict_changes, not l.gate_post])
+    # blind_post cases repeat earlier races for the scripted before/after; skip them so
+    # the LLM set stays the same 32 cases with and without --gate-post
+    return [c for c in cr.CREDIT_CASES if not c.tamper and strict(c) and c.agent != "blind_post"]
 
 
 def run(model_name: str, case_ids: list[str] | None, repeat: int, workers: int,
-        credit: bool = False) -> int:
+        credit: bool = False, gate_post: bool = False) -> int:
     model = claude_cli(model_name)
     pool_cases = careful_line_cases() if credit else [c for c in g.CASES if not c.tamper]
     cases = [c for c in pool_cases if not case_ids or c.id in case_ids]
@@ -222,8 +225,10 @@ def run(model_name: str, case_ids: list[str] | None, repeat: int, workers: int,
         t0 = time.time()
         try:
             if credit:
+                make = c.line or cr.CreditLine
                 verdict, reps, line = cr.run_draws(make_credit_agent(model, log), c.draws,
-                                                   race=c.race, line=c.line, before=c.before)
+                                                   race=c.race, before=c.before,
+                                                   line=cr.gated(make) if gate_post else make)
                 crashed = [m.message for m in reps.values() if m.message.startswith("Agent crashed")]
                 if crashed:
                     raise RuntimeError(crashed[0])
@@ -242,7 +247,7 @@ def run(model_name: str, case_ids: list[str] | None, repeat: int, workers: int,
         results = list(pool.map(one, jobs))
 
     os.makedirs("results", exist_ok=True)
-    kind = "credit" if credit else "payment"
+    kind = ("credit_gated" if gate_post else "credit") if credit else "payment"
     path = f"results/llm_{kind}_{model_name}_{time.strftime('%Y%m%d-%H%M%S')}.json"
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"model": model_name, "kind": kind, "results": results}, f, indent=1)
@@ -266,8 +271,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--credit", action="store_true")
+    ap.add_argument("--gate-post", action="store_true",
+                    help="credit: run with the fix on (post gated like authorize)")
     a = ap.parse_args(argv)
-    return run(a.model, [x for x in a.cases.split(",") if x], a.repeat, a.workers, a.credit)
+    return run(a.model, [x for x in a.cases.split(",") if x], a.repeat, a.workers, a.credit,
+               a.gate_post)
 
 
 if __name__ == "__main__":

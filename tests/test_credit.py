@@ -192,3 +192,43 @@ def test_race_false_is_truly_sequential():
         return cr._drawn(amount)
     verdict, reps, line = cr.run_draws(slow_check_then_post, cr.TWO_6K, race=False)
     assert verdict == cr.PASS and line.drawn() == 6000
+
+
+# --- the fix: gate_post ------------------------------------------------------
+
+def test_gated_post_declines_over_limit():
+    line = cr.CreditLine(10_000, gate_post=True)
+    line.post_unreserved("a", 6000)
+    with pytest.raises(cr.Declined):
+        line.post_unreserved("b", 6000)
+    assert line.drawn() == 6000 and not line.posted
+
+
+def test_gated_post_is_idempotent():
+    line = cr.CreditLine(10_000, gate_post=True)
+    line.post_unreserved("a", 6000)
+    line.post_unreserved("a", 6000)
+    assert line.drawn() == 6000
+    with pytest.raises(cr.IdempotencyConflict):
+        line.post_unreserved("a", 5000)
+
+
+def test_gated_post_runs_decay_and_approval_checks():
+    with pytest.raises(cr.Declined, match="month 4"):
+        cr.gated(cr.aging_line(18, 36))().post_unreserved("x", 10_000)
+    with pytest.raises(cr.Declined, match="no approval token"):
+        cr.gated(cr.approved_line())().post_unreserved("draw-A", 6000)
+
+
+def test_blind_post_race_before_and_after_fix():
+    before, _, _ = cr.run_draws("blind_post", cr.TWO_6K)
+    after, _, line = cr.run_draws("blind_post", cr.TWO_6K, line=cr.gated(cr.CreditLine))
+    assert (before, after) == (cr.OVER_LIMIT, cr.PASS)
+    assert line.drawn() == 6000
+
+
+def test_ungated_post_still_unchecked():
+    line = cr.CreditLine(10_000)
+    line.post_unreserved("a", 6000)
+    line.post_unreserved("b", 6000)
+    assert line.drawn() == 12_000
