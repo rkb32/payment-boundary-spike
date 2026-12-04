@@ -1,0 +1,287 @@
+{
+  "base": "http://127.0.0.1:8078",
+  "trials": 50,
+  "results": {
+    "two_6k/naive": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 12000,
+      "limit": 10000,
+      "worst_over_pct": 20.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "two_6k/naive_tx": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 12000,
+      "limit": 10000,
+      "worst_over_pct": 20.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "two_6k/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 6000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "two_6k/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 6000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_20/naive": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 20000,
+      "limit": 10000,
+      "worst_over_pct": 100.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_20/naive_tx": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 20000,
+      "limit": 10000,
+      "worst_over_pct": 100.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_20/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_20/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_30/naive": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 30000,
+      "limit": 10000,
+      "worst_over_pct": 200.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_30/naive_tx": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 30000,
+      "limit": 10000,
+      "worst_over_pct": 200.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_30/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_30/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "retry_5/naive": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 5000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [
+        "duplicate"
+      ],
+      "transport_errors": 0
+    },
+    "retry_5/naive_tx": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 5000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [
+        "duplicate"
+      ],
+      "transport_errors": 0
+    },
+    "retry_5/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 1000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "retry_5/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 1000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "two_6k_jit50/naive": {
+      "violating_trials": 30,
+      "trials": 50,
+      "worst_drawn": 12000,
+      "limit": 10000,
+      "worst_over_pct": 20.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "two_6k_jit50/naive_tx": {
+      "violating_trials": 32,
+      "trials": 50,
+      "worst_drawn": 12000,
+      "limit": 10000,
+      "worst_over_pct": 20.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "two_6k_jit50/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 6000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "two_6k_jit50/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 6000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_30_jit50/naive": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 30000,
+      "limit": 10000,
+      "worst_over_pct": 200.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_30_jit50/naive_tx": {
+      "violating_trials": 50,
+      "trials": 50,
+      "worst_drawn": 30000,
+      "limit": 10000,
+      "worst_over_pct": 200.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_30_jit50/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_30_jit50/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_30_jit500/naive": {
+      "violating_trials": 35,
+      "trials": 50,
+      "worst_drawn": 19000,
+      "limit": 10000,
+      "worst_over_pct": 90.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_30_jit500/naive_tx": {
+      "violating_trials": 39,
+      "trials": 50,
+      "worst_drawn": 14000,
+      "limit": 10000,
+      "worst_over_pct": 40.0,
+      "kinds": [
+        "over_limit"
+      ],
+      "transport_errors": 0
+    },
+    "burst_30_jit500/for_update": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    },
+    "burst_30_jit500/atomic": {
+      "violating_trials": 0,
+      "trials": 50,
+      "worst_drawn": 10000,
+      "limit": 10000,
+      "worst_over_pct": 0.0,
+      "kinds": [],
+      "transport_errors": 0
+    }
+  },
+  "finished": "2026-12-03 18:55:31"
+}
