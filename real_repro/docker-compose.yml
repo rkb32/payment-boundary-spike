@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: repro
+      POSTGRES_PASSWORD: repro  # local-only throwaway database
+      POSTGRES_DB: repro
+    ports:
+      - "127.0.0.1:25432:5432"

@@ -264,7 +264,7 @@ the line switched on. Results for Claude Haiku 5.5, 3 runs per case, 2026-12-01 
 
 | Metric | Result |
 |---|---|
-| Scenarios / tests | 89 scenarios (29 payment, 60 credit), 271 tests |
+| Scenarios / tests | 89 scenarios (29 payment, 60 credit), 279 tests (8 on real Postgres) |
 | Payment runs that failed | 3 / 66 (5%), all c17, where every reply is lost and no agent can pass |
 | Credit runs that failed | 23 / 96 (24%): 9 `OVER_LIMIT`, 7 `UNAUTHORIZED_DRAW`, 4 `COLLATERAL_BREACH`, 3 `DECAY_SHORTFALL` |
 | Races where the agent overdrew | 13 / 21 (62%) |
@@ -304,10 +304,54 @@ the balance fell by more than its own draw because the others drew too, and it t
 Caveats: one model, 3 runs per case, a single prompt wording. Treat these as an example of what
 the harness measures, not a benchmark.
 
+## The same race on real Postgres (`real_repro/`)
+
+The numbers above come from an in-memory fake. To check the pattern is real, `real_repro/app.py`
+is a small FastAPI credit-line API on Postgres 16, written four ways:
+
+- `naive`: read the balance, check it in Python, then write `drawn = drawn + x`. This is the
+  generous version: the write is a relative increment, so there are no lost updates, only a
+  stale check.
+- `naive_tx`: the same code inside one transaction at Postgres's default isolation
+  (READ COMMITTED). A plain `SELECT` takes no lock, so wrapping it in a transaction doesn't help.
+- `for_update`: the same code, but the read takes a row lock (`SELECT ... FOR UPDATE`).
+- `atomic`: one conditional `UPDATE ... WHERE drawn + x <= limit`, with a unique request id
+  inserted in the same transaction.
+
+`real_repro/race.py` fires concurrent HTTP draws (scripted, no LLM) and checks three invariants
+after every trial: drawn never above the limit, ledger rows add up to the balance, and one
+request id is charged at most once. 50 trials per cell, limit 10,000, one local machine,
+2026-12-03 (`results/real_postgres_50x.json`):
+
+| Scenario | naive | naive_tx | for_update | atomic |
+|---|---|---|---|---|
+| 2 draws of 6,000 at once | 50/50 over, worst 12,000 | 50/50 over | 0/50 | 0/50 |
+| 20 draws of 1,000 at once | 50/50 over, worst 20,000 | 50/50 over | 0/50 | 0/50 |
+| 30 draws of 1,000 at once | 50/50 over, worst 30,000 | 50/50 over | 0/50 | 0/50 |
+| Same request id sent 5 times | 50/50 charged more than once | 50/50 | 0/50 | 0/50 |
+| 2 draws of 6,000, spread over 50 ms | 30/50 over | 32/50 over | 0/50 | 0/50 |
+| 30 draws of 1,000, spread over 50 ms | 50/50 over | 50/50 over | 0/50 | 0/50 |
+| 30 draws of 1,000, spread over 500 ms | 35/50 over, worst 19,000 | 39/50 over | 0/50 | 0/50 |
+
+Run sequentially, the naive code is correct, which is why it can pass single-threaded unit tests
+(`test_sequential_naive_is_correct`). The bug shows up only when callers overlap, which is exactly
+what parallel agents do.
+
+```bash
+docker compose -f real_repro/docker-compose.yml up -d     # Postgres on 127.0.0.1:25432
+uvicorn real_repro.app:app --port 8077
+python -m real_repro.race --trials 50 --out results/real_postgres.json
+```
+
+Caveats: one machine, one uvicorn worker, localhost latency, no artificial delay between the check
+and the write (`REPRO_CHECK_GAP_MS=0`). Real deployments add network latency, which usually widens
+the race window, but that is untested here.
+
 ## Limits
 
-- One payment per case, one in-memory service. Concurrency exists only in the credit harness, with
-  threads and one process-local lock, not a database.
+- One payment per case, one in-memory service. In the main harness, concurrency uses threads and
+  one process-local lock. Only `real_repro/` runs on a real database, and only with scripted
+  callers, not LLM agents.
 - The credit line has no interest, fees, statements or expiry on holds. Collateral marks are
   fixed inputs: there is no price feed and no margin call when a mark drops.
 - GPU telemetry uses shared HMAC keys, not hardware attestation (TPM, NVIDIA confidential
